@@ -299,7 +299,7 @@ export const nav = {
     { label: 'Home', href: '/' },
     {
       label: 'Services',
-      href: '/services',
+      href: '/services/',
       /* Drops down to the individual service pages. Derived from services.items
          so a new service appears in the menu automatically. */
       children: services.items.map((service) => ({
@@ -308,11 +308,11 @@ export const nav = {
         icon: service.icon,
       })),
     },
-    { label: 'Service Areas', href: '/service-areas' },
+    { label: 'Service Areas', href: '/service-areas/' },
     /* Replaces the old '/#story' anchor: /about is that story, expanded. */
-    { label: 'About', href: '/about' },
-    { label: 'Gallery', href: '/gallery' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'About', href: '/about/' },
+    { label: 'Gallery', href: '/gallery/' },
+    { label: 'Contact', href: '/contact/' },
   ],
   callCta: `Call ${business.phone}`,
   callCtaShort: 'Call Now',
@@ -354,7 +354,7 @@ export const servicesPage = {
 
   primaryCta: `Call ${business.phone}`,
   secondaryCta: 'Service areas',
-  secondaryCtaHref: '/service-areas',
+  secondaryCtaHref: '/service-areas/',
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -373,7 +373,7 @@ export const servicePage = {
   /* Breadcrumb: Home / Services / <service title> */
   breadcrumb: [
     { label: 'Home', href: '/' },
-    { label: 'Services', href: '/services' },
+    { label: 'Services', href: '/services/' },
   ],
 
   detailLabel: servicesPage.detailLabel,
@@ -390,7 +390,7 @@ export const servicePage = {
     body: business.staffLine,
     primaryCta: `Call ${business.phone}`,
     secondaryCta: 'Request a quote',
-    secondaryHref: '/contact',
+    secondaryHref: '/contact/',
   },
 
   /* Heading over the cross-links to the other three services. */
@@ -442,7 +442,7 @@ export const servicePage = {
     eyebrow: 'On the job',
     heading: 'Recent work',
     cta: 'See the full gallery',
-    ctaHref: '/gallery',
+    ctaHref: '/gallery/',
     /* service slug -> gallery category key */
     categoryBySlug: {
       'flatbed-towing': 'cars',
@@ -459,12 +459,12 @@ export const servicePage = {
   areas: {
     heading: 'Where we run this service',
     cta: 'All service areas',
-    ctaHref: '/service-areas',
+    ctaHref: '/service-areas/',
   },
 
   primaryCta: `Call ${business.phone}`,
   secondaryCta: 'All services',
-  secondaryCtaHref: '/services',
+  secondaryCtaHref: '/services/',
 
   /* Masthead furniture, matching the other inner pages. */
   railText: hero.rail.vertical,
@@ -597,7 +597,7 @@ export const coveragePage = {
 
   primaryCta: `Call ${business.phone}`,
   secondaryCta: 'Our services',
-  secondaryCtaHref: '/services',
+  secondaryCtaHref: '/services/',
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -846,7 +846,7 @@ export const galleryPage = {
 
   primaryCta: `Call ${business.phone}`,
   secondaryCta: 'Our services',
-  secondaryCtaHref: '/services',
+  secondaryCtaHref: '/services/',
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -973,7 +973,7 @@ export const contactPage = {
 
   primaryCta: `Call ${business.phone}`,
   secondaryCta: 'Service areas',
-  secondaryCtaHref: '/service-areas',
+  secondaryCtaHref: '/service-areas/',
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -996,8 +996,8 @@ export const quickActions = {
   ariaLabel: 'Quick actions',
   items: [
     { icon: 'phone', label: nav.callCtaShort, href: business.phoneHref },
-    { icon: 'tag', label: 'Request a Quote', href: '/contact' },
-    { icon: 'flatbed', label: 'Our Services', href: '/services' },
+    { icon: 'tag', label: 'Request a Quote', href: '/contact/' },
+    { icon: 'flatbed', label: 'Our Services', href: '/services/' },
   ],
 } as const;
 
@@ -1134,7 +1134,7 @@ export const about = {
 
   primaryCta: `Call ${business.phone}`,
   secondaryCta: 'See our services',
-  secondaryCtaHref: '/services',
+  secondaryCtaHref: '/services/',
 } as const;
 
 export const footer = {
@@ -1162,21 +1162,21 @@ export const footer = {
     {
       heading: 'Service Areas',
       links: [
-        { label: 'Camden County', href: '/service-areas' },
-        { label: 'Burlington County', href: '/service-areas' },
-        { label: 'Gloucester County', href: '/service-areas' },
-        { label: 'Long distance', href: '/service-areas' },
+        { label: 'Camden County', href: '/service-areas/' },
+        { label: 'Burlington County', href: '/service-areas/' },
+        { label: 'Gloucester County', href: '/service-areas/' },
+        { label: 'Long distance', href: '/service-areas/' },
       ],
     },
     {
       heading: 'Company',
       links: [
-        { label: 'About Us', href: '/about' },
-        { label: 'Our Story', href: '/about#company' },
+        { label: 'About Us', href: '/about/' },
+        { label: 'Our Story', href: '/about/#company' },
         { label: 'Why TK’s', href: '/#why' },
         { label: 'How It Works', href: '/#process' },
-        { label: 'Gallery', href: '/gallery' },
-        { label: 'FAQ', href: '/contact#faq' },
+        { label: 'Gallery', href: '/gallery/' },
+        { label: 'FAQ', href: '/contact/#faq' },
       ],
     },
   ],

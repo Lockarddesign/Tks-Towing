@@ -8,7 +8,10 @@ import Footer from '../components/Footer.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
 import QuickActions from '../components/QuickActions.astro';
 import QuoteDrawer from '../components/QuoteDrawer.astro';
+import { getImage } from 'astro:assets';
 import { business, meta } from '../site.config';
+import logoImg from '../assets/tks-logo.png';
+import shareImg from '../assets/tk-truck-garage.jpg';
 
 interface Props {
   title?: string;
@@ -28,11 +31,27 @@ const themeColor = '#0d1219';
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 
+// Absolute URLs for the share card and the schema logo/image. The share photo
+// is resized to the 1200x675 social card size so it stays a small file.
+const shareCard = await getImage({ src: shareImg, width: 1200, format: 'jpg' });
+const shareImageUrl = new URL(shareCard.src, Astro.site).href;
+const logoUrl = new URL(logoImg.src, Astro.site).href;
+
+// Google Business Profile listing (place ID ChIJVYN59AzLxokRVaCnSW45F2o).
+const mapsUrl = 'https://maps.google.com/maps?cid=7644642038329614421';
+
 const localBusiness = {
   '@context': 'https://schema.org',
   '@type': 'AutoRepair',
   additionalType: 'https://schema.org/AutomotiveBusiness',
   name: business.name,
+  // The Google Business Profile is titled "TK's Towing Service"; naming it here
+  // ties the site to the same entity.
+  alternateName: "TK's Towing Service",
+  url: 'https://tkstowing.biz/',
+  logo: logoUrl,
+  image: shareImageUrl,
+  hasMap: mapsUrl,
   description: meta.description,
   telephone: business.phone,
   foundingDate: String(business.founded),
@@ -61,7 +80,7 @@ const localBusiness = {
     { '@type': 'AdministrativeArea', name: 'Burlington County, NJ' },
     { '@type': 'AdministrativeArea', name: 'Gloucester County, NJ' },
   ],
-  sameAs: business.socials.map((s) => s.href),
+  sameAs: [mapsUrl, ...business.socials.map((s) => s.href)],
 };
 ---
 
@@ -79,6 +98,9 @@ const localBusiness = {
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content={themeColor} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={shareImageUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary_large_image" />
