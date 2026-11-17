@@ -1,0 +1,144 @@
+---
+/**
+ * /privacy/ — privacy policy. Linked from the footer and from TK's Google
+ * Business Profile messaging setup, which requires a public privacy policy URL.
+ */
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { business } from '../site.config';
+
+const contactEmail = 'tkstowing@gmail.com';
+---
+
+<Base
+  pinnedHeader
+  title="Privacy Policy | TK's Towing"
+  description="How TK's Towing in Haddon Township, NJ collects, uses and protects the information you share through our website, phone line and Google messages."
+>
+  <LegalPage heading="Privacy Policy" updated="November 17, 2026">
+    <p>
+      This policy explains what information TK's Towing collects when you use
+      tkstowing.biz, send us a quote request, or message us through Google
+      Search or Google Maps, and what we do with it. TK's Towing is a family
+      owned towing company at {business.address.full}.
+    </p>
+
+    <h2>What we collect</h2>
+    <p>We only collect what you choose to send us.</p>
+    <ul>
+      <li>
+        <strong>Quote and contact forms.</strong> Your name, phone number, email
+        address, ZIP code, the service you need, your message, and any photos
+        you attach.
+      </li>
+      <li>
+        <strong>Messages through Google.</strong> When you message TK's Towing
+        from Google Search or Google Maps, we receive the name on your Google
+        profile and the messages you send.
+      </li>
+      <li>
+        <strong>Phone calls and texts.</strong> Your phone number and anything
+        you tell us about your vehicle, your location and the tow you need.
+      </li>
+      <li>
+        <strong>Technical details sent with a form.</strong> When you submit a
+        form, our website host records your IP address, the type of browser
+        you used and the page you were on. We use these to filter out spam.
+      </li>
+    </ul>
+
+    <h2>How we use it</h2>
+    <p>
+      We use your information to answer your request, give you a price, send a
+      truck, follow up on the job, and keep normal business records. We do not
+      use it for anything else.
+    </p>
+
+    <h2>Who sees it</h2>
+    <p>
+      We do not sell, rent or trade your personal information. We do not share
+      your phone number or any consent you give us to text you with anyone for
+      their own marketing.
+    </p>
+    <p>
+      A few companies handle your information on our behalf so we can respond
+      to you.
+    </p>
+    <ul>
+      <li>
+        Netlify hosts this website and stores form submissions.
+      </li>
+      <li>
+        Twilio delivers a text to our phone when a new form comes in, so we can
+        call you back quickly.
+      </li>
+      <li>
+        Google delivers messages you send us through Google Search and Google
+        Maps. Replies to those messages may be written by an automated
+        assistant working for TK's Towing.
+      </li>
+      <li>
+        Lockard Design Co., the company that builds and maintains our website,
+        receives a copy of form submissions to make sure they reach us.
+      </li>
+    </ul>
+    <p>
+      We may also share information when the law requires it, such as a valid
+      request from police or a court.
+    </p>
+
+    <h2>Cookies and tracking</h2>
+    <p>
+      This website does not use advertising trackers or analytics cookies. Our
+      contact page shows a Google Map. When that map loads, Google may set its
+      own cookies under the <a
+        href="https://policies.google.com/privacy"
+        target="_blank"
+        rel="noopener noreferrer">Google Privacy Policy</a
+      >.
+    </p>
+
+    <h2>Text messages</h2>
+    <p>
+      If you give us your phone number, we may call or text you about your
+      request. We do not send marketing texts. Message and data rates may apply.
+      If you no longer want texts from us, tell us by phone or reply to the
+      message and we will stop.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>
+      We keep your information for as long as we need it to handle your request
+      and keep our business and tax records, then delete it.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      You can ask us what information we have about you, ask us to correct it,
+      or ask us to delete it. Call or email us using the details below and we
+      will take care of it.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      This website is not meant for children under 13, and we do not knowingly
+      collect information from them.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      If we change this policy, we will post the new version on this page and
+      update the date at the top.
+    </p>
+
+    <h2>Contact us</h2>
+    <p>
+      TK's Towing<br />
+      {business.address.street}<br />
+      {business.address.city}, {business.address.state}
+      {business.address.zip}<br />
+      Phone <a href={business.phoneHref}>{business.phone}</a><br />
+      Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+    </p>
+  </LegalPage>
+</Base>

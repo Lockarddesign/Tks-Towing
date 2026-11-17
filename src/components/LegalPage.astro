@@ -1,0 +1,102 @@
+---
+/**
+ * Shared shell for the legal pages (/privacy/, /terms/).
+ *
+ * A short navy title band under the pinned header, then the policy text in a
+ * readable column on the cream page background. The policy copy lives in the
+ * page files and comes in through the slot.
+ */
+interface Props {
+  heading: string;
+  updated: string;
+}
+
+const { heading, updated } = Astro.props;
+---
+
+<section class="legal-hero bg-navy-950">
+  <div class="legal-hero__inner">
+    <p class="label-caps flex items-center gap-3 text-xs text-brick-300">
+      <span class="h-px w-8 bg-brick-300/60"></span>
+      TK's Towing
+    </p>
+    <h1 class="legal-hero__title">{heading}</h1>
+    <p class="legal-hero__updated">Last updated {updated}</p>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="legal-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .legal-hero__inner {
+    max-width: 1300px;
+    margin-inline: auto;
+    padding: clamp(7.5rem, 12vw, 9.5rem) clamp(1.25rem, 3.4vw, 3.5rem)
+      clamp(2.5rem, 5vw, 3.75rem);
+  }
+  .legal-hero__title {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5.2vw, 4rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--color-cream);
+  }
+  .legal-hero__updated {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-navy-300);
+  }
+
+  .legal-body {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: clamp(2.75rem, 6vw, 4.5rem) clamp(1.25rem, 3.4vw, 2rem)
+      clamp(3.5rem, 7vw, 5.5rem);
+    color: var(--color-navy-700);
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .legal-body :global(h2) {
+    margin-top: 2.5rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    color: var(--color-navy-900);
+  }
+  .legal-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal-body :global(p),
+  .legal-body :global(ul) {
+    margin-top: 0.9rem;
+  }
+  .legal-body :global(ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .legal-body :global(li + li) {
+    margin-top: 0.4rem;
+  }
+  .legal-body :global(a) {
+    color: var(--color-brick-700);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .legal-body :global(a:hover) {
+    color: var(--color-brick-600);
+  }
+  .legal-body :global(strong) {
+    color: var(--color-navy-900);
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+/**
+ * /terms/ — terms of service. Linked from the footer and from TK's Google
+ * Business Profile messaging setup, which requires a public terms URL.
+ */
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { business } from '../site.config';
+
+const contactEmail = 'tkstowing@gmail.com';
+---
+
+<Base
+  pinnedHeader
+  title="Terms of Service | TK's Towing"
+  description="Terms for using the TK's Towing website, quote forms and Google messages. Family owned towing in Haddon Township, NJ since 1996."
+>
+  <LegalPage heading="Terms of Service" updated="November 17, 2026">
+    <p>
+      These terms apply when you use tkstowing.biz, send us a quote request, or
+      message TK's Towing through Google Search or Google Maps. By using any of
+      them, you agree to these terms. TK's Towing is a family owned towing
+      company at {business.address.full}.
+    </p>
+
+    <h2>If you are in danger, call 911</h2>
+    <p>
+      If you are broken down in traffic, in an accident, or anywhere you do not
+      feel safe, call 911 first. Our website, forms and messages are not
+      emergency services and are not watched around the clock.
+    </p>
+
+    <h2>Hours and response times</h2>
+    <p>
+      We are open Monday through Friday, 7am to 7pm.
+      Requests that come in outside those hours are answered the next business
+      day. For the fastest answer, call us at
+      <a href={business.phoneHref}>{business.phone}</a>.
+    </p>
+
+    <h2>Quotes and prices</h2>
+    <p>
+      Any price we give you through this website, a text, a phone call or a
+      Google message is an estimate based on what you tell us about the vehicle,
+      where it is and where it is going. If the job turns out to be different,
+      the price can change. We will tell you before we do the work. Sending a
+      form or a message does not book a tow until we confirm it with you.
+    </p>
+
+    <h2>Messages through Google</h2>
+    <p>
+      When you message us from Google Search or Google Maps, some replies may
+      come from an automated assistant working for TK's Towing. It can answer
+      common questions and take down your details, but it can make mistakes. A
+      price, time or booking is only final once someone from TK's Towing
+      confirms it with you. Google's own terms also apply to your use of
+      Google's messaging.
+    </p>
+
+    <h2>Information you send us</h2>
+    <p>
+      Please give us accurate details so we can send the right truck. Do not
+      send payment card numbers or other sensitive information through the
+      website forms or messages. Our <a href="/privacy/">Privacy Policy</a>
+      explains what we do with the information you send.
+    </p>
+
+    <h2>Website content</h2>
+    <p>
+      The text, photos and logo on this website belong to TK's Towing. You may
+      view and share our pages, but you may not copy our content to use for
+      another business. We try to keep the information on this site accurate,
+      but services, hours and coverage areas can change.
+    </p>
+
+    <h2>Links to other sites</h2>
+    <p>
+      This website links to other sites such as Google Maps, Facebook and Yelp.
+      We do not control those sites and are not responsible for their content
+      or their privacy practices.
+    </p>
+
+    <h2>Limits on liability</h2>
+    <p>
+      This website and our online messaging are provided as is. To the extent
+      the law allows, TK's Towing is not liable for any loss that comes from
+      using this website or relying on information or automated replies sent
+      through it. Towing and roadside work we perform for you is covered by the
+      agreement we make with you for that job.
+    </p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of the State of New Jersey.</p>
+
+    <h2>Changes to these terms</h2>
+    <p>
+      We may update these terms. The new version will be posted on this page
+      with a new date at the top.
+    </p>
+
+    <h2>Contact us</h2>
+    <p>
+      TK's Towing<br />
+      {business.address.street}<br />
+      {business.address.city}, {business.address.state}
+      {business.address.zip}<br />
+      Phone <a href={business.phoneHref}>{business.phone}</a><br />
+      Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+    </p>
+  </LegalPage>
+</Base>
